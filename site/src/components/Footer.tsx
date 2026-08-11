@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { Mail, MapPin, Phone } from 'lucide-react'
 import { Wordmark } from './Logo'
+import { MessengerLinks } from './Messengers'
 import { Container } from './ui'
 import { company, nav } from '../data/company'
 import { services } from '../data/services'
@@ -11,7 +12,7 @@ export function Footer() {
       <Container>
         <div className="grid lg:grid-cols-[1.4fr_1fr_1fr_1.1fr] gap-12 lg:gap-8">
           <div>
-            <Wordmark iconClass="w-8 h-8" textClass="text-2xl" />
+            <Wordmark mono iconClass="h-11" textClass="h-[1.15rem]" className="text-white" />
             <p className="mt-6 text-white/50 leading-relaxed max-w-xs">
               {company.tagline}. {company.geo}.
             </p>
@@ -72,13 +73,16 @@ export function Footer() {
                   <span className="text-white/40">{company.workHours}</span>
                 </span>
               </li>
+              <li>
+                <MessengerLinks className="pt-1" />
+              </li>
             </ul>
           </div>
         </div>
 
         <div className="mt-16 pt-8 border-t border-white/10 flex flex-col sm:flex-row justify-between gap-4 text-white/35 text-sm">
           <span>
-            © {new Date().getFullYear()} {company.legalName}. ИНН {company.inn}
+            © {new Date().getFullYear()} {company.legalName} · ИНН {company.inn} · ОГРН {company.ogrn}
           </span>
           <span>
             Информация на сайте не является публичной офертой. Стоимость определяется после согласования технического

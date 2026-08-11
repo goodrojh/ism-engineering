@@ -120,7 +120,7 @@ export function LeadForm({ dark = false, compact = false, source = 'Форма �
         name="Задача"
         rows={compact ? 2 : 3}
         defaultValue={prefill}
-        placeholder="Что нужно спроектировать? Какие разделы, какие сроки"
+        placeholder="Что нужно спроектировать? Какие разделы, что уже есть из исходных данных"
         className={cx(inputClass, 'resize-none')}
       />
 

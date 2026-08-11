@@ -53,15 +53,9 @@ export function Calculator() {
     const min = Math.max(floorMin, chosen.reduce((sum, s) => sum + s.priceFrom, 0) * area * k)
     const max = Math.max(floorMax, chosen.reduce((sum, s) => sum + s.priceTo, 0) * area * k)
 
-    // Разделы ведутся параллельно, поэтому срок растёт медленнее, чем их число.
-    const weeksBase = 2.5 + area / 5000 + Math.sqrt(chosen.length) * 1.6
-    const weeks = Math.max(2, Math.round((express ? weeksBase / 1.4 : weeksBase) * stage.k * 10) / 10)
-
     return {
       min,
       max,
-      weeksFrom: Math.max(2, Math.floor(weeks)),
-      weeksTo: Math.ceil(weeks * 1.35),
       perSqm: min / area,
       count: chosen.length,
       saved: Math.round((1 - bundleK * volumeK) * 100),
@@ -73,8 +67,8 @@ export function Calculator() {
       `Стадия: ${stage.label}. Разделы: ${priced
         .filter((s) => selected.includes(s.slug))
         .map((s) => s.code)
-        .join(', ')}. ${express ? 'Экспресс-срок. ' : ''}` +
-      `Расчёт с сайта: ${formatRub(result.min)}–${formatRub(result.max)} ₽, ${result.weeksFrom}–${result.weeksTo} недель.`
+        .join(', ')}. ${express ? 'Экспресс-режим. ' : ''}` +
+      `Расчёт с сайта: ${formatRub(result.min)}–${formatRub(result.max)} ₽.`
     : ''
 
   return (
@@ -225,7 +219,7 @@ export function Calculator() {
             {express && <Check className="w-3.5 h-3.5" />}
           </span>
           <Zap className="w-4 h-4 text-ink/50" />
-          <span className="text-[14px] font-medium">Экспресс-срок — выделенная группа, наценка 30%</span>
+          <span className="text-[14px] font-medium">Экспресс-режим — выделенная группа, наценка 30%</span>
         </button>
       </div>
 
@@ -251,18 +245,20 @@ export function Calculator() {
             </div>
 
             <div className="mt-8 pt-8 border-t border-white/10">
-              <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-white/40">Срок выпуска</div>
-              <div className="mt-3 text-[2.1rem] sm:text-[2.6rem] font-semibold tight leading-none tabular-nums">
-                {result.weeksFrom}–{result.weeksTo}
-                <span className="text-white/50 text-2xl"> недель</span>
+              <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-white/40">Когда будет готово</div>
+              <div className="mt-3 text-xl sm:text-[1.4rem] font-semibold tight-1 leading-snug">
+                Календарный график согласуем персонально
               </div>
-              <div className="mt-3 text-sm text-white/45">С момента получения полного комплекта исходных данных</div>
+              <div className="mt-3 text-sm text-white/45 leading-relaxed">
+                Честный срок зависит от состояния исходных данных и состава разделов, поэтому цифру называет менеджер
+                вместе с коммерческим предложением — и она переезжает в договор.
+              </div>
             </div>
 
             <div className="mt-8 pt-8 border-t border-white/10 space-y-2.5">
               {[
                 'Замечания экспертизы — за наш счёт',
-                'Цена и срок фиксируются в договоре',
+                'Цена фиксируется в договоре',
                 'Просрочка по нашей вине — минус 0,5% в день',
               ].map((t) => (
                 <div key={t} className="flex items-start gap-2.5 text-[14px] text-white/70">
@@ -286,7 +282,7 @@ export function Calculator() {
         ) : (
           <div className="mt-10 flex-1 flex items-center">
             <p className="text-white/45 text-lg leading-relaxed">
-              Выберите хотя бы один раздел — покажем вилку по стоимости и сроку прямо здесь.
+              Выберите хотя бы один раздел — покажем вилку по стоимости прямо здесь.
             </p>
           </div>
         )}

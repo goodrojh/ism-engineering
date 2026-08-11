@@ -25,7 +25,7 @@ export default function Process() {
             работа
           </>
         }
-        lead="Семь этапов, у каждого — срок и осязаемый результат. Вы в любой момент знаете, на каком шаге проект, что уже готово и что нужно от вас."
+        lead="Семь этапов, у каждого — осязаемый результат на выходе. Вы в любой момент знаете, на каком шаге проект, что уже готово и что нужно от вас. Календарный план под ваш объект менеджер согласует вместе с коммерческим предложением."
         breadcrumbs={[{ label: 'Процесс' }]}
       />
 
@@ -40,7 +40,6 @@ export default function Process() {
 
                 <div>
                   <h2 className="text-2xl md:text-[2.1rem] font-semibold tight-2 leading-tight">{p.title}</h2>
-                  <div className="mt-3 font-mono text-[11px] uppercase tracking-[0.16em] text-ink/40">{p.duration}</div>
                 </div>
 
                 <div>

@@ -76,12 +76,9 @@ export default function ServiceDetail() {
           <Reveal delay={100}>
             <aside className="lg:sticky lg:top-24 space-y-4">
               <div className="rounded-2xl border border-ink/10 bg-white p-7">
-                <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-ink/40">Срок выпуска</div>
-                <div className="mt-2 text-3xl font-semibold tight">{service.term}</div>
-
                 {service.priceFrom > 0 ? (
                   <>
-                    <div className="mt-7 font-mono text-[11px] uppercase tracking-[0.18em] text-ink/40">Стоимость</div>
+                    <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-ink/40">Стоимость</div>
                     <div className="mt-2 text-3xl font-semibold tight tabular-nums">
                       {service.priceFrom}–{service.priceTo}
                       <span className="text-ink/45 text-xl"> ₽/м²</span>
@@ -92,7 +89,7 @@ export default function ServiceDetail() {
                   </>
                 ) : (
                   <>
-                    <div className="mt-7 font-mono text-[11px] uppercase tracking-[0.18em] text-ink/40">Стоимость</div>
+                    <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-ink/40">Стоимость</div>
                     <p className="mt-2 text-[15px] text-ink/70 leading-relaxed">{service.risk}</p>
                   </>
                 )}

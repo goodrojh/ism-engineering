@@ -39,7 +39,7 @@ export function Header() {
       >
         <div className="max-w-[88rem] mx-auto px-5 sm:px-6 h-[68px] flex items-center justify-between gap-6">
           <Link to="/" aria-label={`${company.name} — на главную`} className="shrink-0">
-            <Wordmark iconClass="w-7 h-7" textClass="text-[1.35rem]" />
+            <Wordmark iconClass="h-9" textClass="h-[0.95rem]" />
           </Link>
 
           <nav className="hidden lg:flex items-center gap-7">

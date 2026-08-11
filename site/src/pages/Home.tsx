@@ -169,7 +169,7 @@ function Positioning() {
           >
             <div className="absolute inset-0 bg-gradient-to-t from-white/70 to-transparent" />
             <h3 className="relative text-ink text-2xl md:text-[1.75rem] font-semibold leading-snug tight-1 max-w-xs">
-              Коллизии видно до стройки
+              Ошибки видно до стройки
             </h3>
             <p className="relative text-ink/70 text-[15px] max-w-xs">
               Все инженерные разделы собираются в одну модель. Пересечения воздуховодов, лотков и труб снимаются в
@@ -200,8 +200,8 @@ function Positioning() {
               не поедет
             </h3>
             <p className="text-white/55 text-[15px]">
-              Стоимость и срок фиксируются в договоре. Пересчёт возможен только если меняется техническое задание — и
-              только по вашему согласованию.
+              Стоимость фиксируется в договоре. Пересчёт возможен только если меняется техническое задание — и только по
+              вашему согласованию.
             </p>
           </article>
         </Reveal>
@@ -227,7 +227,7 @@ function GuaranteeBlock() {
     {
       n: '03',
       t: 'Штраф за просрочку',
-      d: 'Каждый день задержки по нашей вине уменьшает стоимость раздела на 0,5%, максимум 10%.',
+      d: 'Каждый день задержки по нашей вине уменьшает стоимость раздела на 0,5%, максимум 10%. График согласуется с вами до подписания.',
     },
     {
       n: '04',
@@ -316,7 +316,9 @@ function SectionsGrid() {
                 <span className="block mt-2 text-ink/55 text-[15px] leading-relaxed max-w-2xl">{s.short}</span>
               </span>
               <span className="flex items-center gap-5 shrink-0 pt-1">
-                <span className="hidden lg:block font-mono text-[11px] text-ink/35 whitespace-nowrap">{s.term}</span>
+                <span className="hidden lg:block font-mono text-[11px] text-ink/35 whitespace-nowrap">
+                  от {s.priceFrom} ₽/м²
+                </span>
                 <span className="w-10 h-10 rounded-full bg-ink/[0.06] group-hover:bg-ink group-hover:text-white flex items-center justify-center transition-colors duration-200">
                   <ArrowUpRight className="w-4 h-4" />
                 </span>
@@ -353,7 +355,7 @@ function Segments() {
               ['Склады и логистика', 'Высотное хранение, АУПТ под требования страховщика, дымоудаление'],
               ['Медицина и лаборатории', 'Классы чистоты, независимые контуры, жёсткий СанПиН'],
               ['Производство', 'Технологические выделения, местные отсосы, утилизация тепла'],
-              ['Ритейл и HoReCa', 'Жироуловители, отдельные системы для кухонь, сроки под аренду'],
+              ['Ритейл и HoReCa', 'Жироуловители, отдельные системы для кухонь, поэтапный ввод под аренду'],
               ['ЦОД и серверные', 'Резервирование N+1 и 2N, газовое пожаротушение, мониторинг'],
             ].map(([t, d]) => (
               <div key={t}>
@@ -415,7 +417,6 @@ function ProcessStrip() {
             <div className="border-t border-ink pt-5">
               <div className="flex items-baseline justify-between">
                 <span className="font-mono text-[11px] tracking-[0.2em] text-ink/40">{p.step}</span>
-                <span className="font-mono text-[11px] text-ink/40">{p.duration}</span>
               </div>
               <h3 className="mt-4 text-xl font-semibold tight-1 leading-snug">{p.title}</h3>
               <p className="mt-3 text-ink/55 text-[14px] leading-relaxed">{p.body}</p>

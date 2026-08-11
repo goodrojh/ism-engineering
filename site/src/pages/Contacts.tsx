@@ -1,6 +1,7 @@
-import { Mail, MapPin, MessageCircle, Phone } from 'lucide-react'
+import { Mail, MapPin, Phone } from 'lucide-react'
 import { PageHero } from '../components/PageHero'
 import { LeadForm } from '../components/LeadForm'
+import { MessengerLinks } from '../components/Messengers'
 import { Reveal, Section } from '../components/ui'
 import { company } from '../data/company'
 
@@ -50,22 +51,7 @@ export default function Contacts() {
 
                 <div>
                   <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-white/40 mb-4">Мессенджеры</div>
-                  <div className="flex flex-wrap gap-2.5">
-                    <a
-                      href={company.telegram}
-                      className="inline-flex items-center gap-2 rounded-full border border-white/15 px-5 py-2.5 text-[15px] font-medium hover:bg-white/10 transition-colors"
-                    >
-                      <MessageCircle className="w-4 h-4" />
-                      Telegram
-                    </a>
-                    <a
-                      href={company.whatsapp}
-                      className="inline-flex items-center gap-2 rounded-full border border-white/15 px-5 py-2.5 text-[15px] font-medium hover:bg-white/10 transition-colors"
-                    >
-                      <MessageCircle className="w-4 h-4" />
-                      WhatsApp
-                    </a>
-                  </div>
+                  <MessengerLinks />
                 </div>
 
                 <div>
@@ -83,9 +69,11 @@ export default function Contacts() {
 
               <div className="mt-12 pt-8 border-t border-white/10">
                 <p className="text-white/40 text-[13px] leading-relaxed">
-                  {company.legalName} · ИНН {company.inn}
+                  {company.legalName} · ИНН {company.inn} · ОГРН {company.ogrn}
                   <br />
-                  {company.sro}
+                  {company.sroFull}
+                  <br />
+                  Реестровый номер {company.sroNumber} · член СРО с {company.sroSince}
                 </p>
               </div>
             </div>
@@ -100,7 +88,7 @@ export default function Contacts() {
               </h2>
               <p className="mt-5 text-ink/60 leading-relaxed max-w-lg">
                 Чем больше исходных данных приложите, тем точнее будет расчёт. Но начать можно и с одной строчки: «офис
-                2 400 м², нужны ОВ и ЭОМ, сроки горят».
+                2 400 м², нужны ОВ и ЭОМ, планировки есть».
               </p>
               <div className="mt-9">
                 <LeadForm source="Страница контактов" />

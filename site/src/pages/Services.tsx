@@ -48,12 +48,13 @@ export default function Services() {
 
                   <div className="mt-7 pt-5 border-t border-ink/10 flex items-end justify-between gap-4">
                     <div>
-                      <div className="font-mono text-[11px] uppercase tracking-wider text-ink/40">Срок</div>
-                      <div className="mt-1 text-[15px] font-medium">{s.term}</div>
-                      {s.priceFrom > 0 && (
-                        <div className="mt-2 text-[13px] text-ink/50">
-                          от {s.priceFrom} ₽/м²
+                      <div className="font-mono text-[11px] uppercase tracking-wider text-ink/40">Стоимость</div>
+                      {s.priceFrom > 0 ? (
+                        <div className="mt-1 text-[15px] font-medium tabular-nums">
+                          {s.priceFrom}–{s.priceTo} <span className="text-ink/45">₽/м²</span>
                         </div>
+                      ) : (
+                        <div className="mt-1 text-[15px] font-medium">По объёму работ</div>
                       )}
                     </div>
                     <span className="w-10 h-10 rounded-full bg-ink/[0.06] group-hover:bg-ink group-hover:text-white flex items-center justify-center transition-colors duration-200 shrink-0">

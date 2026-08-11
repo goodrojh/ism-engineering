@@ -7,7 +7,7 @@ import { services } from '../data/services'
 const pricingFaq = [
   {
     q: 'От чего зависит итоговая цена?',
-    a: 'От четырёх вещей: площадь и назначение объекта, состав разделов, стадия (П, Р или обе) и срок. Медицина, лаборатории и дата-центры дороже офисов из-за плотности требований; склады дешевле. Комплект разделов всегда дешевле, чем сумма тех же разделов по отдельности.',
+    a: 'От четырёх вещей: площадь и назначение объекта, состав разделов, стадия (П, Р или обе) и приоритет работы. Медицина, лаборатории и дата-центры дороже офисов из-за плотности требований; склады дешевле. Комплект разделов всегда дешевле, чем сумма тех же разделов по отдельности.',
   },
   {
     q: 'Почему указана вилка, а не точная цифра?',
@@ -65,11 +65,8 @@ export default function Pricing() {
                   <th className="text-left py-4 pr-6 font-mono text-[11px] uppercase tracking-[0.16em] text-ink/45 font-normal">
                     Что входит
                   </th>
-                  <th className="text-right py-4 pr-6 font-mono text-[11px] uppercase tracking-[0.16em] text-ink/45 font-normal whitespace-nowrap">
-                    ₽ / м²
-                  </th>
                   <th className="text-right py-4 font-mono text-[11px] uppercase tracking-[0.16em] text-ink/45 font-normal whitespace-nowrap">
-                    Срок
+                    ₽ / м²
                   </th>
                 </tr>
               </thead>
@@ -81,10 +78,9 @@ export default function Pricing() {
                       <div className="mt-1 font-semibold text-[15px] leading-snug max-w-[14rem]">{s.title}</div>
                     </td>
                     <td className="py-5 pr-6 align-top text-ink/55 text-[14px] leading-relaxed max-w-md">{s.short}</td>
-                    <td className="py-5 pr-6 align-top text-right whitespace-nowrap font-semibold tabular-nums">
+                    <td className="py-5 align-top text-right whitespace-nowrap font-semibold tabular-nums">
                       {s.priceFrom}–{s.priceTo}
                     </td>
-                    <td className="py-5 align-top text-right whitespace-nowrap text-ink/55 text-[14px]">{s.term}</td>
                   </tr>
                 ))}
                 <tr className="border-b border-ink/10">
@@ -95,10 +91,9 @@ export default function Pricing() {
                   <td className="py-5 pr-6 align-top text-ink/55 text-[14px]">
                     Считается по протяжённости трасс и количеству согласований
                   </td>
-                  <td className="py-5 pr-6 align-top text-right text-ink/55 text-[14px] whitespace-nowrap">
+                  <td className="py-5 align-top text-right text-ink/55 text-[14px] whitespace-nowrap">
                     индивидуально
                   </td>
-                  <td className="py-5 align-top text-right text-ink/55 text-[14px] whitespace-nowrap">от 15 дней</td>
                 </tr>
                 <tr>
                   <td className="py-5 pr-6 align-top">
@@ -108,8 +103,7 @@ export default function Pricing() {
                   <td className="py-5 pr-6 align-top text-ink/55 text-[14px]">
                     Перечень рисков экспертизы и оценка стоимости доработки
                   </td>
-                  <td className="py-5 pr-6 align-top text-right font-semibold whitespace-nowrap">0 ₽*</td>
-                  <td className="py-5 align-top text-right text-ink/55 text-[14px] whitespace-nowrap">3–5 дней</td>
+                  <td className="py-5 align-top text-right font-semibold whitespace-nowrap">0 ₽*</td>
                 </tr>
               </tbody>
             </table>
